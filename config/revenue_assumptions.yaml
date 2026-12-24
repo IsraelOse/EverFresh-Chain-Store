@@ -1,0 +1,52 @@
+# EverFresh revenue model assumptions (version 2, after head-analyst review).
+# Change numbers here, never in code. Every run writes a copy of this file into its run manifest.
+
+model_version: "2.1.0"
+
+# Store master workbook (path is relative to the project root)
+store_master:
+  path: Data/seeds/dim_store.xlsx
+  sheet: dim_store
+headline_year: 2026
+history_years: [2021, 2022, 2023, 2024, 2025, 2026]
+operating_days: all_calendar_days   # brief says x365; holiday closures are an open item
+
+expected_format_mix:
+  Full: 5
+  Compact: 4
+  Express: 2
+
+formats:
+  Full:
+    basket_cad: 60.00
+    basket_range_cad: [55.00, 65.00]
+    baskets_per_day: 1200
+  Compact:
+    basket_cad: 32.50
+    basket_range_cad: [30.00, 35.00]
+    baskets_per_day: 650
+  Express:
+    basket_cad: 16.00
+    basket_range_cad: [14.00, 18.00]
+    baskets_per_day: 350
+
+sensitivity:
+  basket_multipliers: [0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15]
+  traffic_multipliers: [0.80, 0.90, 1.00, 1.10, 1.20]
+  one_way:
+    basket: [0.85, 1.15]
+    baskets_per_day: [0.80, 1.20]
+  reviewer_targets_cad: [85000000, 90000000, 95000000]
+
+benchmark_reconciliation:
+  market_basket_cad: 38.08            # NielsenIQ via Canadian Grocer, 2026
+  occasions_per_13_weeks: 63.6         # same source, average buyer, all channels
+  ontario_food_from_stores_2023: 7974  # StatCan Survey of Household Spending 2023
+  food_cpi_changes: {2024: 0.022, 2025: 0.035, 2026: 0.040}  # 2026 is an assumption
+  reference_year: 2026
+
+validation:
+  # Bounding box for the Niagara Region to London corridor
+  lat_range: [42.80, 43.60]
+  lon_range: [-81.40, -78.90]
+  first_open_date: "2021-01-01"

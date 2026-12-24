@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "everfresh"
+version = "2.2.0"
+description = "EverFresh revenue build-up pipeline"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+    "pyarrow>=14.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2.0", "pandas-stubs>=2.3"]
+airflow = ["apache-airflow>=3.4.1"]
+
+[project.scripts]
+everfresh-revenue = "everfresh_revenue.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

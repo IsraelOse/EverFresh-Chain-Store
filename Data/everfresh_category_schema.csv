@@ -1,0 +1,51 @@
+department,subcategory,perishability,taxability_canada,private_label_tier,seasonality,typical_sku_type
+Fresh Produce,Fruits,High,Zero-Rated (Basic Grocery),no name / PC / Unbranded,Seasonal (Summer/Fall peaks),catch_weight / fixed_unit
+Fresh Produce,Vegetables,High,Zero-Rated (Basic Grocery),no name / PC / Unbranded,Seasonal (Summer/Fall peaks),catch_weight / fixed_unit
+Fresh Produce,Organic & Specialty,High,Zero-Rated (Basic Grocery),PC Organics / Unbranded,Year-Round (Mild Summer peak),catch_weight / fixed_unit
+"Meat, Poultry & Seafood",Beef & Veal,High,Zero-Rated (Basic Grocery),PC / no name / Unbranded,Year-Round (Summer BBQ peak),catch_weight
+"Meat, Poultry & Seafood",Poultry,High,Zero-Rated (Basic Grocery),PC / no name / Unbranded,Year-Round (Holiday Turkey peak),catch_weight
+"Meat, Poultry & Seafood",Pork,High,Zero-Rated (Basic Grocery),PC / no name / Unbranded,Year-Round (Summer BBQ peak),catch_weight
+"Meat, Poultry & Seafood",Lamb & Specialty,High,Zero-Rated (Basic Grocery),National / Unbranded,Seasonal (Spring/Holiday peaks),catch_weight
+"Meat, Poultry & Seafood",Seafood,High,Zero-Rated (Basic Grocery),PC / no name / Unbranded,Year-Round (Lent/Holiday peaks),catch_weight / fixed_unit
+"Dairy, Eggs & Refrigerated",Milk & Cream,High,Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Stable),fixed_unit
+"Dairy, Eggs & Refrigerated",Cheese,Medium-High,Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Holiday entertaining),fixed_unit / catch_weight
+"Dairy, Eggs & Refrigerated",Yogurt & Cultured,High,Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Stable),fixed_unit
+"Dairy, Eggs & Refrigerated",Butter & Spreads,Medium,Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Holiday baking peak),fixed_unit
+"Dairy, Eggs & Refrigerated",Eggs & Refrigerated Dough,Medium-High,Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Easter/Holiday baking),fixed_unit
+Bakery & Deli,Packaged & In-Store Bread,High,Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Stable),fixed_unit
+Bakery & Deli,"Pastries, Cakes & Treats",High,Taxable (Sweetened/Single-Serve),PC / In-Store / National,Seasonal (Holidays/Celebrations),fixed_unit
+Bakery & Deli,Deli Meats & Prepared,High,Mixed (Zero-Rated bulk / Taxable prepared),PC / no name / National,Year-Round (Summer/Back-to-school),catch_weight / fixed_unit
+Frozen Foods,Frozen Meals & Entrées,Low (Frozen),Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Winter comfort peak),fixed_unit
+Frozen Foods,Frozen Proteins,Low (Frozen),Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Summer BBQ peak),fixed_unit
+Frozen Foods,Frozen Fruits & Vegetables,Low (Frozen),Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Winter peak),fixed_unit
+Frozen Foods,Ice Cream & Desserts,Low (Frozen),Taxable (Novelties) / Mixed,no name / PC / National,Seasonal (Summer peak),fixed_unit
+Pantry & Dry Goods,"Pasta, Rice & Grains",Non-Perishable,Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Winter/Fall peak),fixed_unit
+Pantry & Dry Goods,Canned & Jarred Goods,Non-Perishable,Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Fall/Winter soup peak),fixed_unit
+Pantry & Dry Goods,"Oils, Vinegars & Condiments",Non-Perishable,Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Summer BBQ peak),fixed_unit
+Pantry & Dry Goods,"Spices, Baking & Mixes",Non-Perishable,Zero-Rated (Basic Grocery),no name / PC / National,Seasonal (Fall/Holiday baking),fixed_unit
+Pantry & Dry Goods,Breakfast & Cereal,Non-Perishable,Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Back-to-school peak),fixed_unit
+Pantry & Dry Goods,International & Specialty,Non-Perishable,Zero-Rated (Basic Grocery),PC / National / Import,Year-Round (Cultural holidays),fixed_unit
+Snacks & Confectionery,Savoury Snacks,Non-Perishable,Taxable (HST/GST),no name / PC / National,Year-Round (Sports/Party/Summer),fixed_unit
+Snacks & Confectionery,Crackers & Nuts,Non-Perishable,Mixed (Taxable salted nuts/crackers),no name / PC / National,Year-Round (Holiday entertaining),fixed_unit
+Snacks & Confectionery,Cookies & Biscuits,Non-Perishable,Taxable (HST/GST),no name / PC / National,Year-Round (Back-to-school/Holiday),fixed_unit
+Snacks & Confectionery,Candy & Chocolate,Non-Perishable,Taxable (HST/GST),no name / PC / National,Seasonal (Halloween/Easter/Christmas),fixed_unit
+Beverages,Carbonated Soft Drinks,Non-Perishable,Taxable (HST/GST),no name / PC / National,Year-Round (Summer/Holiday peaks),fixed_unit
+Beverages,Water & Functional Drinks,Non-Perishable,Mixed (Zero-Rated plain water / Taxable sports),no name / PC / National,Seasonal (Summer heatwave peak),fixed_unit
+Beverages,Juices & Plant Beverages,Medium (Chilled) / Non-Perishable,Zero-Rated (100% juice/milk alt) / Mixed,no name / PC / National,Year-Round (Stable),fixed_unit
+Beverages,Coffee & Tea,Non-Perishable,Zero-Rated (Basic Grocery),no name / PC / National,Year-Round (Fall/Winter peak),fixed_unit
+Beverages,Alcohol (Select/Regulated Stores),Non-Perishable,Taxable (HST/GST + Alcohol Tax),National / Regional,Year-Round (Summer/Holiday peaks),fixed_unit
+"Household, Cleaning & Paper",Paper Products,Non-Perishable,Taxable (HST/GST),no name / PC / National,Year-Round (Stable),fixed_unit
+"Household, Cleaning & Paper",Laundry & Dish Care,Non-Perishable,Taxable (HST/GST),no name / National,Year-Round (Stable),fixed_unit
+"Household, Cleaning & Paper",Surface & Air Care,Non-Perishable,Taxable (HST/GST),no name / National,Year-Round (Spring cleaning peak),fixed_unit
+"Household, Cleaning & Paper",Food Storage & Utilities,Non-Perishable,Taxable (HST/GST),no name / National,Year-Round (Holiday/BBQ peaks),fixed_unit
+"Health, Beauty & Pharmacy",Personal Care & Bath,Non-Perishable,Taxable (HST/GST),Life Brand / National,Year-Round (Stable),fixed_unit
+"Health, Beauty & Pharmacy",Skin Care & Cosmetics,Non-Perishable,Taxable (HST/GST),Life Brand / National,Seasonal (Summer SPF/Winter dry skin),fixed_unit
+"Health, Beauty & Pharmacy",Over-the-Counter & Vitamins,Non-Perishable,Mixed (Taxable OTC / Zero-Rated Rx),Life Brand / National,Seasonal (Fall/Winter cold & flu),fixed_unit
+"Health, Beauty & Pharmacy",Feminine & Incontinence Care,Non-Perishable,Zero-Rated (Feminine Hygiene),Life Brand / National,Year-Round (Stable),fixed_unit
+Baby & Kids,Feeding,Non-Perishable,Zero-Rated (Basic Grocery/Formula),PC / National,Year-Round (Stable),fixed_unit
+Baby & Kids,Diapering & Care,Non-Perishable,Taxable (HST/GST),Life Brand / PC / National,Year-Round (Stable),fixed_unit
+Pet Supplies,Pet Food,Non-Perishable,Taxable (HST/GST),no name / PC / National,Year-Round (Stable),fixed_unit
+Pet Supplies,Pet Care,Non-Perishable,Taxable (HST/GST),no name / National,Year-Round (Stable),fixed_unit
+General Merchandise & Seasonal,Kitchen & Homeware,Non-Perishable,Taxable (HST/GST),PC / no name / National,Year-Round (Holiday/Back-to-school),fixed_unit
+General Merchandise & Seasonal,Apparel & Footwear (Select),Non-Perishable,Taxable (HST/GST),Joe Fresh,Seasonal (Back-to-school/Winter),fixed_unit
+General Merchandise & Seasonal,Seasonal & Party,Non-Perishable,Taxable (HST/GST),PC / National,Highly Seasonal (Event-driven),fixed_unit
