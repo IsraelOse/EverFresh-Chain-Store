@@ -6,11 +6,12 @@ The pipeline stops at data. Its contract is the tables in Data/marts plus the ru
 manifest in Data/_runs. Reports are produced outside the pipeline from those tables.
 Each stage is a plain function, so an Airflow DAG can call them one task at a time (see dags/).
 """
+
 import argparse
 import logging
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from . import analysis, extract, load, transform
@@ -23,7 +24,7 @@ log = logging.getLogger("everfresh_revenue")
 def run(config_path: Path | None = None, paths: Paths | None = None) -> dict:
     paths = paths or Paths()
     config_path = config_path or paths.config
-    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     t0 = time.perf_counter()
     log.info("run %s started", run_id)
 
@@ -55,17 +56,27 @@ def run(config_path: Path | None = None, paths: Paths | None = None) -> dict:
 
     log.info("[5/5] load")
     staging = {"stg_store": stg, "fct_store_daily_revenue": fct}
-    marts = {"mart_revenue_by_store_year": by_store_year, "mart_revenue_by_year": by_year,
-             "mart_format_buildup": buildup, "mart_sensitivity_two_way": two_way,
-             "mart_sensitivity_one_way": one_way, "mart_reviewer_targets": targets,
-             "mart_benchmark_reconciliation": recon, "mart_dc_centroid": centroid}
+    marts = {
+        "mart_revenue_by_store_year": by_store_year,
+        "mart_revenue_by_year": by_year,
+        "mart_format_buildup": buildup,
+        "mart_sensitivity_two_way": two_way,
+        "mart_sensitivity_one_way": one_way,
+        "mart_reviewer_targets": targets,
+        "mart_benchmark_reconciliation": recon,
+        "mart_dc_centroid": centroid,
+    }
     for name, df in staging.items():
         load.write_table(df, paths.staging, name)
     for name, df in marts.items():
         load.write_table(df, paths.marts, name)
     headline = float(buildup["format_revenue"].sum())
-    manifest = load.write_manifest(paths.runs, run_id, config_path, {**staging, **marts}, checks, headline)
-    log.info("      headline FY%s revenue: $%s", cfg["headline_year"], f"{headline:,.0f}")
+    manifest = load.write_manifest(
+        paths.runs, run_id, config_path, {**staging, **marts}, checks, headline
+    )
+    log.info(
+        "      headline FY%s revenue: $%s", cfg["headline_year"], f"{headline:,.0f}"
+    )
     log.info("      manifest: %s", manifest.relative_to(paths.root))
 
     log.info("run %s finished in %.1fs", run_id, time.perf_counter() - t0)
@@ -74,10 +85,18 @@ def run(config_path: Path | None = None, paths: Paths | None = None) -> dict:
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="EverFresh revenue build-up pipeline")
-    p.add_argument("--config", type=Path, default=None,
-                   help="path to an assumptions YAML (default: config/revenue_assumptions.yaml)")
+    p.add_argument(
+        "--config",
+        type=Path,
+        default=None,
+        help="path to an assumptions YAML (default: config/revenue_assumptions.yaml)",
+    )
     args = p.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+        datefmt="%H:%M:%S",
+    )
     try:
         run(args.config)
     except DataQualityError as e:

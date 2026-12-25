@@ -2,6 +2,7 @@
 
 A failed check stops the run, the same way a failed test stops a dbt build.
 """
+
 import re
 
 import pandas as pd
@@ -17,7 +18,9 @@ def validate(dim: pd.DataFrame, cfg: dict) -> list[str]:
     v = cfg["validation"]
 
     if not dim["store_id"].is_unique:
-        errors.append(f"store_id not unique: {dim.loc[dim['store_id'].duplicated(), 'store_id'].tolist()}")
+        errors.append(
+            f"store_id not unique: {dim.loc[dim['store_id'].duplicated(), 'store_id'].tolist()}"
+        )
     bad_ids = [s for s in dim["store_id"] if not re.fullmatch(r"EF-\d{3}", str(s))]
     if bad_ids:
         errors.append(f"store_id must match EF-###: {bad_ids}")
@@ -29,22 +32,39 @@ def validate(dim: pd.DataFrame, cfg: dict) -> list[str]:
         errors.append(f"formats not in config: {unknown}")
     mix = dim["format"].value_counts().to_dict()
     if mix != cfg["expected_format_mix"]:
-        errors.append(f"format mix {mix} does not match approved mix {cfg['expected_format_mix']}")
+        errors.append(
+            f"format mix {mix} does not match approved mix {cfg['expected_format_mix']}"
+        )
 
-    if not dim["latitude"].between(*v["lat_range"]).all() or not dim["longitude"].between(*v["lon_range"]).all():
-        out = dim.loc[~(dim["latitude"].between(*v["lat_range"]) & dim["longitude"].between(*v["lon_range"])), "store_id"]
-        errors.append(f"coordinates outside the Niagara to London corridor: {out.tolist()}")
+    if (
+        not dim["latitude"].between(*v["lat_range"]).all()
+        or not dim["longitude"].between(*v["lon_range"]).all()
+    ):
+        out = dim.loc[
+            ~(
+                dim["latitude"].between(*v["lat_range"])
+                & dim["longitude"].between(*v["lon_range"])
+            ),
+            "store_id",
+        ]
+        errors.append(
+            f"coordinates outside the Niagara to London corridor: {out.tolist()}"
+        )
 
     first = pd.Timestamp(v["first_open_date"])
     last = pd.Timestamp(f"{cfg['headline_year']}-12-31")
     bad_dates = dim.loc[~dim["opened_date"].between(first, last), "store_id"].tolist()
     if bad_dates:
-        errors.append(f"opened_date outside {first.date()} to {last.date()}: {bad_dates}")
+        errors.append(
+            f"opened_date outside {first.date()} to {last.date()}: {bad_dates}"
+        )
 
     for name, f in formats.items():
         lo, hi = f["basket_range_cad"]
         if not lo <= f["basket_cad"] <= hi:
-            errors.append(f"{name} basket {f['basket_cad']} outside its own range {lo}-{hi}")
+            errors.append(
+                f"{name} basket {f['basket_cad']} outside its own range {lo}-{hi}"
+            )
         if f["baskets_per_day"] <= 0:
             errors.append(f"{name} has a non-positive driver")
 
@@ -56,5 +76,7 @@ def validate(dim: pd.DataFrame, cfg: dict) -> list[str]:
         errors.append("headline_year must be one of history_years")
 
     if errors:
-        raise DataQualityError("Data-quality checks failed:\n  - " + "\n  - ".join(errors))
+        raise DataQualityError(
+            "Data-quality checks failed:\n  - " + "\n  - ".join(errors)
+        )
     return [f"{len(dim)} stores passed all checks; mix {mix}"]

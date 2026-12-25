@@ -1,9 +1,26 @@
+# Python and tooling
 .venv/
 __pycache__/
 *.egg-info/
 .pytest_cache/
-Data/staging/
-Data/marts/
-Data/_runs/
+.ruff_cache/
+
+# Editor settings (personal, not shared)
+.idea/
+.vscode/
+
+# Secrets: never commit credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Data: ignore everything under Data/ except the seed files the pipeline needs
+Data/*
+!Data/seeds/
+
+# Private working files
 grocery-analytics-project-handoff.md
 Claude outputs/

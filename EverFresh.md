@@ -8,11 +8,11 @@ EverFresh is a grocery store located in Southern Ontario with multiple retail ou
 
 Our Goal
 
-EverFresh would match and compete on local prices of stores within 100km radius 
+EverFresh would match and compete on local prices of stores within 100km radius
 
 To make our decision for this project, i considered the three following questions:
- 1.What is the average basket value of of a canadian shopper? 
-2. 
+ 1.What is the average basket value of of a canadian shopper?
+2.
 
 ---
 

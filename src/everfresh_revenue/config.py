@@ -1,4 +1,5 @@
 """Load the assumptions file and the project paths."""
+
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -36,8 +37,16 @@ def load_config(path: Path | None = None) -> dict:
     path = path or Paths().config
     with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
-    required = {"store_master", "headline_year", "history_years", "formats", "expected_format_mix",
-                "sensitivity", "benchmark_reconciliation", "validation"}
+    required = {
+        "store_master",
+        "headline_year",
+        "history_years",
+        "formats",
+        "expected_format_mix",
+        "sensitivity",
+        "benchmark_reconciliation",
+        "validation",
+    }
     missing = required - cfg.keys()
     if missing:
         raise KeyError(f"Config is missing keys: {sorted(missing)}")

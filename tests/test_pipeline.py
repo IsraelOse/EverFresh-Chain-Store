@@ -1,4 +1,5 @@
 """Run with: pytest -q"""
+
 import pandas as pd
 import pytest
 
@@ -33,11 +34,21 @@ def test_seed_passes_validation(dim, cfg):
 
 
 def test_extract_keeps_only_master_columns(tmp_path):
-    source = pd.DataFrame([{
-        "store_id": "EF-001", "store_name": "EverFresh Test", "town": "Toronto", "format": "Full",
-        "opened_date": pd.Timestamp("2021-01-01"), "latitude": 43.7, "longitude": -79.4,
-        "store sq_ft": 35000, "old_id": "EF-017",
-    }])
+    source = pd.DataFrame(
+        [
+            {
+                "store_id": "EF-001",
+                "store_name": "EverFresh Test",
+                "town": "Toronto",
+                "format": "Full",
+                "opened_date": pd.Timestamp("2021-01-01"),
+                "latitude": 43.7,
+                "longitude": -79.4,
+                "store sq_ft": 35000,
+                "old_id": "EF-017",
+            }
+        ]
+    )
     path = tmp_path / "dim_store.xlsx"
     source.to_excel(path, sheet_name="dim_store", index=False)
 
@@ -49,8 +60,15 @@ def test_extract_keeps_only_master_columns(tmp_path):
 
 def test_workbook_has_no_legacy_column():
     cfg = load_config()
-    raw = pd.read_excel(Paths().resolve(cfg["store_master"]["path"]), sheet_name=cfg["store_master"]["sheet"])
-    assert not [c for c in raw.columns if "legacy" in str(c).lower() or "lagacy" in str(c).lower()]
+    raw = pd.read_excel(
+        Paths().resolve(cfg["store_master"]["path"]),
+        sheet_name=cfg["store_master"]["sheet"],
+    )
+    assert not [
+        c
+        for c in raw.columns
+        if "legacy" in str(c).lower() or "lagacy" in str(c).lower()
+    ]
 
 
 def test_duplicate_store_id_fails(dim, cfg):
@@ -74,7 +92,9 @@ def test_headline_revenue_fy2026(stg, fct, cfg):
 def test_no_revenue_before_opening(fct, stg):
     first_sale = fct.groupby("store_id")["date"].min()
     opened = stg.set_index("store_id")["opened_date"]
-    assert (first_sale.loc[opened.index] >= opened.clip(lower=pd.Timestamp("2021-01-01"))).all()
+    assert (
+        first_sale.loc[opened.index] >= opened.clip(lower=pd.Timestamp("2021-01-01"))
+    ).all()
 
 
 def test_store_days_2024_leap_year(fct):
@@ -84,7 +104,9 @@ def test_store_days_2024_leap_year(fct):
 
 def test_sensitivity_base_cell_equals_headline(stg, cfg):
     two = analysis.mart_sensitivity_two_way(stg, cfg)
-    base = two[(two["basket_change"] == 0) & (two["baskets_per_day_change"] == 0)]["revenue_cad"].iloc[0]
+    base = two[(two["basket_change"] == 0) & (two["baskets_per_day_change"] == 0)][
+        "revenue_cad"
+    ].iloc[0]
     assert base == pytest.approx(166_330_500)
 
 
