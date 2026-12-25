@@ -624,7 +624,7 @@ wheels = [
 ]
 
 [[package]]
-name = "everfresh"
+name = "everfresh-store"
 version = "2.2.0"
 source = { editable = "." }
 dependencies = [

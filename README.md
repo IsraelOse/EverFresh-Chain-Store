@@ -1,6 +1,6 @@
-# everfresh-revenue
+# EverFresh Store
 
-Revenue build-up pipeline for EverFresh, the fictional 11-store grocery chain in the Grocery Analytics Program. It turns the store master and the revenue assumptions into staging and mart tables. The pipeline produces data only. Sponsor reports are built separately from `Data/marts` by the head analyst and handed over, so no report code lives in this repo.
+Data pipelines for EverFresh Store, the fictional 11-store grocery chain in the Grocery Analytics Program. The first pipeline is the revenue build-up: it turns the store master and the revenue assumptions into staging and mart tables. The pipeline produces data only. Sponsor reports are built separately from `Data/marts` by the head analyst and handed over, so no report code lives in this repo.
 
 ## Layout
 
@@ -10,7 +10,7 @@ Data/seeds/dim_store.xlsx         store master workbook (sheet dim_store), the s
 Data/staging/                     stg_store, fct_store_daily_revenue   (generated)
 Data/marts/                       mart_* tables                        (generated)
 Data/_runs/<run_id>/              manifest.json + copy of the config used (generated)
-src/everfresh_revenue/            the pipeline package
+src/everfresh_store/            the pipeline package
 tests/                            pytest checks
 dags/                             Airflow DAG skeleton for later
 ```
@@ -24,7 +24,7 @@ The layout follows two common conventions: Cookiecutter Data Science (separate r
 | `config/` | Model assumptions in YAML | Numbers change without touching code; every run records which config it used |
 | `Data/seeds/` | Hand-maintained reference data (store master, category schema) | Small, versioned inputs the pipeline depends on, like dbt seeds. The only part of `Data/` in git |
 | `Data/staging/`, `Data/marts/`, `Data/_runs/` | Generated tables and run manifests | Reproducible from code and seeds, so kept out of git |
-| `src/everfresh_revenue/` | The pipeline package | `src/` layout stops tests from accidentally importing local files instead of the installed package |
+| `src/everfresh_store/` | The pipeline package | `src/` layout stops tests from accidentally importing local files instead of the installed package |
 | `tests/` | pytest checks | Run in pre-commit and later in CI |
 | `dags/` | Airflow DAG definitions | Orchestration is kept apart from pipeline logic so the pipeline runs without Airflow |
 | `.github/` | PR and issue templates | Standardises how work is proposed and reviewed |
@@ -43,14 +43,14 @@ The layout follows two common conventions: Cookiecutter Data Science (separate r
 
 ```bash
 uv sync                           # install the pipeline plus dev tools (pytest, ruff, pre-commit)
-uv run everfresh-revenue          # run the pipeline
+uv run everfresh-store          # run the pipeline
 uv run pytest -q                  # tests
 uv run pre-commit install         # once per clone: lint and format on every commit
 
 uv sync --extra airflow           # only when working on the DAG (Airflow runs on Linux: WSL2 or Docker)
 ```
 
-To test a scenario, copy the YAML, change it, and run `everfresh-revenue --config path/to/copy.yaml` (with `uv run`). The run manifest records which config produced which numbers.
+To test a scenario, copy the YAML, change it, and run `everfresh-store --config path/to/copy.yaml` (with `uv run`). The run manifest records which config produced which numbers.
 
 ## Conventions
 

@@ -1,6 +1,6 @@
 """Orchestrates the stages: extract -> validate -> transform -> analyse -> load.
 
-Run:  python -m everfresh_revenue.pipeline   (or: uv run everfresh-revenue)
+Run:  python -m everfresh_store.pipeline   (or: uv run everfresh-store)
 
 The pipeline stops at data. Its contract is the tables in Data/marts plus the run
 manifest in Data/_runs. Reports are produced outside the pipeline from those tables.
@@ -18,7 +18,7 @@ from . import analysis, extract, load, transform
 from .config import Paths, load_config
 from .validate import DataQualityError, validate
 
-log = logging.getLogger("everfresh_revenue")
+log = logging.getLogger("everfresh_store")
 
 
 def run(config_path: Path | None = None, paths: Paths | None = None) -> dict:
@@ -84,7 +84,9 @@ def run(config_path: Path | None = None, paths: Paths | None = None) -> dict:
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(description="EverFresh revenue build-up pipeline")
+    p = argparse.ArgumentParser(
+        description="EverFresh Store pipeline: revenue build-up"
+    )
     p.add_argument(
         "--config",
         type=Path,
