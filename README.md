@@ -15,6 +15,20 @@ tests/                            pytest checks
 dags/                             Airflow DAG skeleton for later
 ```
 
+## Folder structure and why
+
+The layout follows two common conventions: Cookiecutter Data Science (separate raw inputs, generated data, source code and docs) and the dbt project layout (seeds, staging models, marts).
+
+| Folder | Purpose | Why it is separate |
+|---|---|---|
+| `config/` | Model assumptions in YAML | Numbers change without touching code; every run records which config it used |
+| `Data/seeds/` | Hand-maintained reference data (store master, category schema) | Small, versioned inputs the pipeline depends on, like dbt seeds. The only part of `Data/` in git |
+| `Data/staging/`, `Data/marts/`, `Data/_runs/` | Generated tables and run manifests | Reproducible from code and seeds, so kept out of git |
+| `src/everfresh_revenue/` | The pipeline package | `src/` layout stops tests from accidentally importing local files instead of the installed package |
+| `tests/` | pytest checks | Run in pre-commit and later in CI |
+| `dags/` | Airflow DAG definitions | Orchestration is kept apart from pipeline logic so the pipeline runs without Airflow |
+| `.github/` | PR and issue templates | Standardises how work is proposed and reviewed |
+
 ## Stages
 
 | # | Stage | Module | Output |
@@ -28,11 +42,12 @@ dags/                             Airflow DAG skeleton for later
 ## Run
 
 ```bash
-uv sync --extra dev               # install the pipeline and test tools into .venv
+uv sync                           # install the pipeline plus dev tools (pytest, ruff, pre-commit)
 uv run everfresh-revenue          # run the pipeline
 uv run pytest -q                  # tests
+uv run pre-commit install         # once per clone: lint and format on every commit
 
-uv sync --extra dev --extra airflow   # only when working on the DAG (Airflow runs on Linux: WSL2 or Docker)
+uv sync --extra airflow           # only when working on the DAG (Airflow runs on Linux: WSL2 or Docker)
 ```
 
 To test a scenario, copy the YAML, change it, and run `everfresh-revenue --config path/to/copy.yaml` (with `uv run`). The run manifest records which config produced which numbers.

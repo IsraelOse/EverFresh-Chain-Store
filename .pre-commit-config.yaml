@@ -1,0 +1,19 @@
+# Runs on every `git commit`. Install once with: uv run pre-commit install
+# Update hook versions with: uv run pre-commit autoupdate
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check        # linter; fixes what it safely can
+        args: [--fix]
+      - id: ruff-format       # formatter
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: detect-private-key        # blocks committed private keys
+      - id: check-added-large-files   # blocks accidental data dumps
+        args: [--maxkb=1000]
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
