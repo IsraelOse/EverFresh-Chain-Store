@@ -3,9 +3,9 @@
 import pandas as pd
 import pytest
 
-from everfresh_revenue import analysis, extract, transform
-from everfresh_revenue.config import Paths, load_config
-from everfresh_revenue.validate import DataQualityError, validate
+from everfresh_store import analysis, extract, transform
+from everfresh_store.config import Paths, load_config
+from everfresh_store.validate import DataQualityError, validate
 
 
 @pytest.fixture(scope="module")
@@ -121,7 +121,7 @@ def test_pipeline_writes_tables_and_no_reports(tmp_path):
     import importlib.util
     import shutil
 
-    from everfresh_revenue.pipeline import run
+    from everfresh_store.pipeline import run
 
     root = Paths().root
     shutil.copytree(root / "config", tmp_path / "config")
@@ -134,4 +134,4 @@ def test_pipeline_writes_tables_and_no_reports(tmp_path):
     produced = {p.suffix.lower() for p in tmp_path.rglob("*") if p.is_file()}
     assert not produced & {".pdf", ".docx", ".pptx", ".html"}
     assert not (tmp_path / "reports").exists()
-    assert importlib.util.find_spec("everfresh_revenue.report") is None
+    assert importlib.util.find_spec("everfresh_store.report") is None

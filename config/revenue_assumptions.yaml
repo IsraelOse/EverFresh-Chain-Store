@@ -1,4 +1,4 @@
-# EverFresh revenue model assumptions (version 2, after head-analyst review).
+# EverFresh Store revenue model assumptions (version 2, after head-analyst review).
 # Change numbers here, never in code. Every run writes a copy of this file into its run manifest.
 
 model_version: "2.1.0"
