@@ -2,7 +2,6 @@
 
 - **Status:** Provisional, pending GRC-7 (ADR-003, transformation compute engine)
 - **Date:** 2026-12-31
-- **Number:** to be confirmed with the head analyst before merging
 
 ## Context
 
@@ -53,12 +52,6 @@ Several alternatives were considered and my thought process and prices are below
 - **The free tier still needs an Azure subscription.** If activation fails, the target is unavailable (see reversal triggers).
 - **Developer edition is for non-production use only.** That fits a portfolio project; nothing built here serves real users.
 - **Free allowance can be used up by idle connections.** An open SSMS connection keeps the database awake, which spends free vCore-seconds. The free database pauses after 15 minutes of inactivity, so the first query after a pause is slow. Disconnect SSMS when not in use.
-
-## Cost control
-
-- **Monthly cap: CAD $15.** If forecast spend would pass this, stop and update this ADR before continuing.
-- Budget alerts at 25%, 50% and 80% are set **before** any resource is created (GRC-3).
-- The free database is created with **"Auto-pause the database until next month"** when the free limit is reached. Switching to "continue using for additional charges" can't be undone for that database, so it requires an update to this ADR first.
 
 ## Reversal triggers
 
