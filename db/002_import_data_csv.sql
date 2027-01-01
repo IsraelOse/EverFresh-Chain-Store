@@ -1,3 +1,7 @@
+
+USE everfresh;
+GO
+
 TRUNCATE TABLE dbo.dim_store;
 
 BULK INSERT dbo.dim_store
@@ -11,11 +15,8 @@ WITH (
 GO
 
 
-
--- Verify the data load
-USE everfresh;
-GO
-
+-- Verify the data loads correctly
+    
 SELECT COUNT(*) AS row_count FROM dbo.dim_store; --Counts number of rows in the dim_store table
 
 -- Check for duplicate store_id values
