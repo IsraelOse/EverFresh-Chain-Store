@@ -1,0 +1,17 @@
+# Which share of the product list each store format carries.
+# Shares apply inside every subcategory, so no aisle is empty.
+# Ranges are nested: Express is a subset of Compact, and Compact of Full.
+
+share_by_format:
+  Full: 1.00
+  Compact: 0.65
+  Express: 0.40
+
+# Sold in Full stores only (the charter limits these to select stores).
+full_only:
+  - Alcohol (Select/Regulated Stores)
+  - Apparel & Footwear (Select)
+
+# When at least this many products of one chain first appear on the same day,
+# the dataset was extended. Those products count as already on sale before it.
+bulk_arrival_products: 100

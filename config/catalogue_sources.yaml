@@ -1,0 +1,21 @@
+# Which chains in the Project Hammer dataset feed the catalogue.
+
+primary:
+  vendor: No Frills
+  rules: config/category_rules.yaml
+
+# Fills the non-food departments, which the No Frills extract hardly covers.
+# price_factor brings Voila's prices to No Frills level. Measured 2026-12-31 on
+# identical food items sold by both: median ratio 0.80 on 1,326 products matched
+# by name and size, and 0.80 on 713 matched by barcode. Food is the only overlap,
+# so using it for non-food is an assumption.
+fill:
+  vendor: Voila
+  rules: config/category_rules_nonfood.yaml
+  price_factor: 0.80
+  # Most of Voila's non-food was only recorded from 2025-02-12 to 2025-03-11.
+  # Recording stopped, the products did not. They stay on sale at their last
+  # seen price, with price_basis = "carried forward" in the catalogue.
+  carry_forward: true
+  # Brands the dataset's own brand column does not know.
+  brands: [Advil, Always, Arm & Hammer, Axe, Baby Gourmet, Babyganics, Band-Aid, Batiste, Benylin, Biore, Blue Buffalo, Bounty, Burt's Bees, Cascade, Cesar, Cetaphil, Charmin, Colgate, Crest, Degree, Depend, Downy, Energizer, Enfamil, Febreze, Finesse, Finish, FlapJack, Fleecy, Gain, Garnier, Gerber, Gillette, Goodnites, Halls, Head & Shoulders, Huggies, IAMS, Jamieson, Jergens, Johnson's, L'Oreal, Lady Speed Stick, Listerine, Live Clean, Metamucil, Milk-Bone, Mr. Clean, Natracare, Neutrogena, Nivea, O.B., Old Spice, Oral-B, Palmolive, Pampers, Pantene, Pedigree, Persil, Philips, Pine-Sol, Poise, Polysporin, Pull-Ups, Purina, Reactine, Schick, Scotch-Brite, Secret, Sheba, Similac, Softsoap, Speed Stick, Sponge Towels, Sunlight, Swiffer, Tampax, Temptations, Tide, Tidy Cats, Tums, Tylenol, U by Kotex, Vaseline, Webber Naturals, Whiskas, Woolite, Zest, Ziploc]
