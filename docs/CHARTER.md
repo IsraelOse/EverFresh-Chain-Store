@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | Draft for sign-off |
-| Updated | 2026-12-31 |
+| Updated | 2027-01-02 |
 | Lead analyst | Israel Obokohwo |
 | Reviewer | Head analyst |
 | Ticket | GRC-1 |
@@ -40,7 +40,7 @@ The project builds a daily ELT pipeline from source data to mart tables, then an
 
 ### Store master (dim_store)
 
-Source of truth: `Data/seeds/dim_store.xlsx`, sheet `dim_store`.
+Source of truth: `Data/seeds/dim_store.csv`, sheet `dim_store`.
 
 | store_id | Store | Format | Opened | Sq ft |
 |---|---|---|---|---|
@@ -79,12 +79,27 @@ Fiscal 2026 is the first full year with all 11 stores open. Earlier years use th
 | 2025 | 11 | 3,633 | $158,012,300 |
 | 2026 | 11 | 4,015 | $166,330,500 |
 
-Store-days include the opening day. These figures assume no ramp-up. The simulator adds a new-store ramp (section 9), so simulated sales in a store's first months will run below this plan. Full working is in `Claude outputs/EverFresh_Revenue_Buildup_v2.pdf`. This plan is the baseline for FIN-1.
+Store-days include the opening day. These figures assume no ramp-up. The simulator adds a new-store ramp (section 9), so simulated sales in a store's first months will run below this plan. Full working is in `EverFresh_Revenue_Buildup_v2.pdf`. This plan is the baseline for FIN-1.
 
 ### Distribution centre
 
 - West Hamilton / Ancaster, on the Hwy 403 and QEW corridor.
 - Based on the volume-weighted demand centroid at 43.2016, -79.9628.
+
+### Core tables
+
+| Table | Script | One row per | Linked to |
+|---|---|---|---|
+| dim_store | `001` | store | |
+| dim_subcategory | `003` | subcategory (50) | |
+| dim_product | `004` | product | dim_subcategory |
+| fct_price_history | `005` | product, store and price period | dim_product, dim_store |
+| fct_basket | `006` | basket | dim_store |
+| fct_basket_line | `007` | item in a basket | fct_basket, dim_product |
+| store_product | `008` | product a store sells | dim_store, dim_product |
+
+- `store_product` records each store's range: Full stores carry 100% of products, Compact 65% and Express 40%. Without it, the simulator could sell any product in any store.
+- Product and price sources are in ADR-005. Basket detail starts on 15 July 2024. Earlier sales are daily totals per store and subcategory.
 
 ### Technology
 
@@ -377,7 +392,7 @@ Source: `Data/seeds/everfresh_category_schema.csv`. 13 departments, 50 subcatego
 | Meat, Poultry & Seafood | Beef & Veal; Poultry; Pork; Lamb & Specialty; Seafood | High |
 | Dairy, Eggs & Refrigerated | Milk & Cream; Cheese; Yogurt & Cultured; Butter & Spreads; Eggs & Refrigerated Dough | High to Medium |
 | Bakery & Deli | Packaged & In-Store Bread; Pastries, Cakes & Treats; Deli Meats & Prepared | High |
-| Frozen Foods | Frozen Meals & Entrées; Frozen Proteins; Frozen Fruits & Vegetables; Ice Cream & Desserts | Low (frozen) |
+| Frozen Foods | Frozen Meals & Entrées; Frozen Proteins; Frozen Fruits & Vegetables; Ice Cream & Desserts | Frozen |
 | Pantry & Dry Goods | Pasta, Rice & Grains; Canned & Jarred Goods; Oils, Vinegars & Condiments; Spices, Baking & Mixes; Breakfast & Cereal; International & Specialty | Non-perishable |
 | Snacks & Confectionery | Savoury Snacks; Crackers & Nuts; Cookies & Biscuits; Candy & Chocolate | Non-perishable |
 | Beverages | Carbonated Soft Drinks; Water & Functional Drinks; Juices & Plant Beverages; Coffee & Tea; Alcohol (Select/Regulated Stores) | Mostly non-perishable |
@@ -387,8 +402,9 @@ Source: `Data/seeds/everfresh_category_schema.csv`. 13 departments, 50 subcatego
 | Pet Supplies | Pet Food; Pet Care | Non-perishable |
 | General Merchandise & Seasonal | Kitchen & Homeware; Apparel & Footwear (Select); Seasonal & Party | Non-perishable |
 
+- Perishability has five fixed tiers: High, Medium-High, Medium, Frozen and Non-Perishable. Script `003` rejects anything else.
 - 15 subcategories are High or Medium-High perishability. These drive INV-1, INV-3 and FIN-3.
-- Alcohol and Apparel & Footwear are sold only in select stores. The simulator sets which stores carry them.
+- Alcohol and Apparel & Footwear are sold in Full stores only.
 
 ## 7. Sales channels
 
@@ -444,6 +460,7 @@ The simulator must produce data that every question in section 3 can use. Each r
 | Returns with a reason code and a disposition (restocked or written off) | MKT-1, INV-1 |
 | A weekly flyer calendar, with promotion lift and a dip in the weeks after | MKT-2, INV-2 |
 | Basket headers with timestamp, store, channel, value and loyalty_id (blank for non-members) | MKT-3, FIN-1, OPS-1 |
+| Line values rounded half up on exact decimals, so they pass the `line_value` check in script `007` | FIN-1 |
 | Basket totals that reconcile to subcategory sales for each store and day | FIN-1 |
 | Loyalty members with their own visit rhythm, and some who lapse | MKT-3 |
 | Pickup orders at the 9 Full and Compact stores, with slot, promised time and ready time | OPS-1, OPS-2 |
@@ -495,3 +512,4 @@ The project is done when all of these hold:
 |---|---|
 | 2026-12-24 | Sections 1 and 2 (footprint, store master, revenue, DC, INV-1 to INV-3) drafted in `EverFresh.md`. |
 | 2026-12-31 | Moved to `docs/CHARTER.md`. Removed legacy_store_id. INV-1 cut to known shrink, one-sentence question, 13 vs 13 week trend. INV-2: closed days defined, stockout flag defined, independence statement added. Added MKT, FIN and OPS questions, KPIs, stakeholders, categories, channels, scope, simulator requirements and success criteria. |
+| 2027-01-02 | Added the core tables, including store_product. Perishability fixed to five tiers. Alcohol and apparel limited to Full stores. Added the rounding rule for line values. |
