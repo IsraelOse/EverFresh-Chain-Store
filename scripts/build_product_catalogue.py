@@ -388,8 +388,11 @@ def assign_product_ids(keys: pd.Series, previous_csv: Path) -> pd.Series:
     return keys.map(known).astype("int64")
 
 
+PRICE_SOURCES = {"primary": "hammer_primary", "fill": "hammer_fill"}
+
+
 def build_catalogue(
-    products, daily, rules_by_vendor, schema, id_file: Path, carried=None
+    products, daily, rules_by_vendor, schema, id_file: Path, labels, carried=None
 ) -> pd.DataFrame:
     """One row per product, using its most recent name and size."""
     grouped = daily.groupby("code")
@@ -434,6 +437,7 @@ def build_catalogue(
     ]
     df = df.reset_index().merge(schema[wanted], on="subcategory", how="left")
     df["department"] = df["department"].fillna(UNCLASSIFIED)
+    df["price_source"] = df["source_vendor"].map(labels)
     order = [
         "product_id",
         "product_name",
@@ -458,7 +462,7 @@ def build_catalogue(
         "is_active",
         "price_basis",
         "matched_word",
-        "source_vendor",
+        "price_source",
         "source_name",
         "source_brand",
         "units",
@@ -609,9 +613,10 @@ def run(zip_path: Path, out_dir: Path, sources: dict, schema_csv=SCHEMA_CSV):
                 daily.loc[scaled, col], fill["price_factor"]
             )
     print("Building the catalogue")
+    labels = {source["vendor"]: PRICE_SOURCES[key] for key, source in sources.items()}
     carried = fill["vendor"] if fill and fill.get("carry_forward") else None
     everything = build_catalogue(
-        products, daily, rules, schema, out_dir / "product_id_map.csv", carried
+        products, daily, rules, schema, out_dir / "product_id_map.csv", labels, carried
     )
     keep_open = set(
         everything.loc[everything["price_basis"] == "carried forward", "code"]
@@ -657,8 +662,8 @@ def run(zip_path: Path, out_dir: Path, sources: dict, schema_csv=SCHEMA_CSV):
     print(
         f"\nProducts:       {len(catalogue):,} ({catalogue['is_active'].sum():,} active)"
     )
-    for vendor, count in catalogue["source_vendor"].value_counts().items():
-        print(f"  {vendor + ':':<14}{count:,}")
+    for label, count in catalogue["price_source"].value_counts().items():
+        print(f"  {label + ':':<16}{count:,}")
     print(f"Price periods:  {len(prices):,}")
     print(f"Left out:       {len(review):,} with no category")
     print(f"Unread prices:  {int(unparsed.sum()):,} rows")

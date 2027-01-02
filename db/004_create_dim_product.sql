@@ -18,7 +18,7 @@ BEGIN
         pack_size           DECIMAL(10,3)   NULL,       -- NULL when the source gives no size
         pack_unit           VARCHAR(10)     NULL,
         taxability          VARCHAR(60)     NOT NULL,
-        source_vendor       VARCHAR(20)     NOT NULL,
+        price_source        VARCHAR(20)     NOT NULL,       -- which extract the real price came from (ADR-005)
         shelf_life_days     SMALLINT        NULL,       -- NULL = stock is not tracked by age
         CONSTRAINT PK_dim_product
             PRIMARY KEY (product_id),
@@ -34,8 +34,8 @@ BEGIN
         CONSTRAINT CK_dim_product_pack_pair
             CHECK ((pack_size IS NULL AND pack_unit IS NULL)
                 OR (pack_size IS NOT NULL AND pack_unit IS NOT NULL)),
-        CONSTRAINT CK_dim_product_source_vendor
-            CHECK (source_vendor IN ('No Frills', 'Voila')),
+        CONSTRAINT CK_dim_product_price_source
+            CHECK (price_source IN ('hammer_primary', 'hammer_fill')),
         CONSTRAINT CK_dim_product_shelf_life_days
             CHECK (shelf_life_days > 0)
     );

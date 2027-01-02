@@ -27,7 +27,7 @@ def result():
         {
             "product_id": range(1, 103),
             "subcategory": ["Cheese"] * 101 + ["Alcohol (Select/Regulated Stores)"],
-            "source_vendor": "No Frills",
+            "price_source": "hammer_primary",
             "days_observed": range(500, 398, -1),
             "first_seen": [day("2024-06-11")] * 100
             + [day("2025-09-01")]

@@ -60,7 +60,11 @@ def result(tmp_path):
 
 def test_one_row_per_sku_and_only_classified(result):
     _, out, catalogue, _ = result
-    assert sorted(catalogue["source_vendor"]) == ["No Frills", "No Frills", "Voila"]
+    assert sorted(catalogue["price_source"]) == [
+        "hammer_fill",
+        "hammer_primary",
+        "hammer_primary",
+    ]
     left_out = pd.read_csv(out / "unclassified_products.csv")
     assert left_out["source_name"].tolist() == ["Mystery Thing"]
     assert catalogue["product_id"].is_unique
@@ -68,7 +72,7 @@ def test_one_row_per_sku_and_only_classified(result):
 
 def test_fill_takes_non_food_only_at_scaled_price(result):
     _, _, catalogue, prices = result
-    cat_food = catalogue[catalogue["source_vendor"] == "Voila"].iloc[0]
+    cat_food = catalogue[catalogue["price_source"] == "hammer_fill"].iloc[0]
     assert cat_food["subcategory"] == "Pet Food"
     assert cat_food["product_name"].startswith("EverFresh Dry Cat Food")
     assert (
@@ -79,7 +83,7 @@ def test_fill_takes_non_food_only_at_scaled_price(result):
 
 def test_fill_products_stay_on_sale_after_recording_stops(result):
     _, _, catalogue, prices = result
-    cat_food = catalogue[catalogue["source_vendor"] == "Voila"].iloc[0]
+    cat_food = catalogue[catalogue["price_source"] == "hammer_fill"].iloc[0]
     assert cat_food["is_active"] and cat_food["price_basis"] == "carried forward"
     assert (
         prices.loc[prices["product_id"] == cat_food["product_id"], "effective_to"]

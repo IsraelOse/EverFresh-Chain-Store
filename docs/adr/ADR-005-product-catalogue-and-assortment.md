@@ -13,8 +13,9 @@ EverFresh needs products and prices for `dim_product`, `fct_price_history` and t
 2. **Food** comes from No Frills: 23,231 products with a category. Another 2,081 had no category and are left out.
 3. **Non-food** comes from Voila (2,420 products), because the No Frills extract is almost all food. Voila prices are multiplied by 0.80.
 4. **All categorised products are used.** Storage depends on the number of baskets, not the number of products.
-5. **Range per store format.** Full stores carry 100% of products, Compact 65% and Express 40%, applied inside every subcategory. Ranges are nested. A new table, `store_product`, records this. Alcohol and apparel are sold in Full stores only.
-6. **Opening dates stay as they are, and history is split at 15 July 2024.**
+5. **`dim_product.price_source`** records where each price came from: `hammer_primary` (No Frills) or `hammer_fill` (Voila). The chains are named here and not in the database, because EverFresh is a fictional company and would not hold competitor names in its product table.
+6. **Range per store format.** Full stores carry 100% of products, Compact 65% and Express 40%, applied inside every subcategory. Ranges are nested. A new table, `store_product`, records this. Alcohol and apparel are sold in Full stores only.
+7. **Opening dates stay as they are, and history is split at 15 July 2024.**
 
 | Period | Prices | Sales detail |
 |---|---|---|

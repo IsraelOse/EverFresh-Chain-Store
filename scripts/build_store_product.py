@@ -54,7 +54,7 @@ def rank_products(catalogue: pd.DataFrame) -> pd.DataFrame:
 
 def product_start(catalogue: pd.DataFrame, bulk: int) -> pd.Series:
     """Launch date, or blank where the product was already on sale before the data."""
-    arrivals = catalogue.groupby(["source_vendor", "first_seen"])[
+    arrivals = catalogue.groupby(["price_source", "first_seen"])[
         "product_id"
     ].transform("size")
     return catalogue["first_seen"].where(arrivals < bulk)
