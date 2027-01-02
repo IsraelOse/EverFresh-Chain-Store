@@ -26,6 +26,8 @@ COLUMN_ALIASES = {
     "store_sq_ft": "sq_ft",
     "square_feet": "sq_ft",
     "open_date": "opened_date",
+    "store_type": "format",
+    "store_category": "format",
 }
 
 

@@ -1,0 +1,12 @@
+﻿store_id,store_name,town,store_category,opened_date,latitude,longitude,sq_ft
+EF-001,EverFresh St. Catharines (Fairview Mall),St. Catharines,Full,2021-07-09,43.1731,-79.2392,35000
+EF-002,EverFresh St. Catharines (Pen Centre),St. Catharines,Compact,2024-05-24,43.1376,-79.2225,15000
+EF-003,EverFresh Niagara (Niagara Falls),Niagara Falls,Full,2021-03-21,43.0896,-79.0849,35000
+EF-004,EverFresh Hamilton (Lime Ridge),Hamilton,Full,2024-10-30,43.2185,-79.8615,35000
+EF-005,EverFresh Hamilton (Downtown / Jackson Square),Hamilton,Express,2025-07-17,43.2584,-79.8726,4000
+EF-006,EverFresh Hamilton (Stoney Creek),Hamilton,Compact,2025-05-01,43.2181,-79.7568,15000
+EF-007,EverFresh Kitchener (Fairview Park),Kitchener,Compact,2021-01-29,43.4253,-80.4408,15000
+EF-008,EverFresh Kitchener (Downtown / King St),Kitchener,Full,2025-03-07,43.4503,-80.4890,35000
+EF-009,EverFresh London (White Oaks),London,Full,2023-01-21,42.9308,-81.2244,35000
+EF-010,EverFresh London (Masonville),London,Compact,2021-02-18,43.0258,-81.2818,15000
+EF-011,EverFresh London (Downtown / Wellington),London,Express,2024-09-10,42.9849,-81.2453,4000

@@ -1,0 +1,38 @@
+# Non-food rules for the fill source (Voila), where names include the brand.
+# Only products that match a rule here are taken from that source.
+# Same format as category_rules.yaml: first match wins.
+
+- subcategory: Pet Care
+  any: [cat litter, litter, litter deodorizer, dog toy, cat toy, poop bag, pet wipes]
+- subcategory: Pet Food
+  any: [dog food, cat food, puppy food, kitten food, dog treat, cat treat, dog biscuit, dog chew, dentastix, temptations adult, friskies, fancy feast, whiskas, cesar simply, sheba, milk-bone, greenies, iams, bird seed]
+- subcategory: Diapering & Care
+  any: [diaper, baby wipes, training pants, pull-ups, goodnites, baby shampoo, baby wash, baby lotion, baby powder, baby oil, diaper cream, diaper rash]
+- subcategory: Feeding
+  any: [infant formula, baby formula, toddler formula, baby food, baby cereal, infant cereal, gerber, similac, enfamil, love child, toddler mum, baby bottle, toddler nutritional]
+  not: [candy, pop, kitchen set]
+- subcategory: Feminine & Incontinence Care
+  any: [tampon, maxi pad, panty liner, kotex, tampax, always, poise, depend, tena, overnight pads, thin pads, flex foam pads, menstrual, feminine cleansing]
+- subcategory: Over-the-Counter & Vitamins
+  any: [vitamin, multivitamin, multivitamins, jamieson, webber naturals, caplet, tablets, softgel, capsules, tylenol, advil, aleve, aspirin, motrin, reactine, claritin, aerius, benadryl, antacid, tums, gaviscon, pepto bismol, pepcid, benylin, buckley's, robitussin, cough syrup, cough drops, halls, cold-fx, neocitran, voltaren, rub a535, pain relief, bandages, band-aid, polysporin, eye drops, nasal spray, antihistamine, laxative, stool softener, orajel, melatonin]
+  not: [dishwasher, detergent, denture, polident, retainer, toilet, nivea, johnson & johnson, toothpaste, fabric, coffee, espresso, vitamin water, glacéau, beverage, drink, juice, water]
+- subcategory: Personal Care & Bath
+  any: [shampoo, conditioner, body wash, shower gel, bar soap, hand soap, body soap, hand wash, beauty bar, toothpaste, toothbrush, toothbrushes, mouthwash, mouth rinse, mouth wash, dental floss, flossers, polident, retainers daily cleanser, deodorant, antiperspirant, razor, razor blades, blades refill, handle with blades, shave gel, shaving cream, hair colour, hair color, hairspray, hair spray, styling gel, cotton swabs, cotton balls, cotton pads, hand sanitizer, antibacterial travel wipes, epsom salt, bath soak]
+  not: [dish]
+- subcategory: Skin Care & Cosmetics
+  any: [moisturizer, moisturizing cream, moisturizing lotion, body lotion, hand cream, face cream, face wash, acne wash, skin cleanser, sensitive cleanser, facial cleanser, cleanser wipes, makeup remover, makeup wipes, micellar, toner, sunscreen, sun protection, lip balm, nail polish, pore strips, mascara, lipstick, lotion]
+- subcategory: Paper Products
+  any: [paper towel, toilet paper, bathroom tissue, facial tissue, tissues, napkins, sponge towels, bounty]
+- subcategory: Food Storage & Utilities
+  any: [garbage bag, garbage bags, waste bags, recycling bags, compostable bags, bin liners, kitchen bags, sandwich bags, freezer bags, storage bags, ziploc, aluminum foil, non-stick baking foil, plastic wrap, food wrap, parchment paper, wax paper, batteries, light bulb, food containers, slider bags]
+- subcategory: Laundry & Dish Care
+  any: [laundry, detergent, fabric softener, dryer sheets, dryer balls, scent booster, dish soap, dish liquid, dish spray, dishwashing, dishwasher, rinse aid, stain remover, bleach, downy, fleecy]
+- subcategory: Surface & Air Care
+  any: [cleaner, disinfectant, disinfecting, air freshener, febreze, lysol, windex, swiffer, magic eraser, scrub sponge, scrubber, scouring pads, mopping cloths, broom, mop, drain opener, pine-sol, vim cream, steel wool]
+- subcategory: Apparel & Footwear (Select)
+  any: [mittens, socks, gloves knit, toque, slippers]
+- subcategory: Kitchen & Homeware
+  any: [paper plates, plastic cups, paper cups, cutlery, travel mug, drinking straws, frying pan, baking pan, bamboo skewers, food thermometer, can opener, kitchen utensils, piping bags, water filter]
+- subcategory: Seasonal & Party
+  any: [candles, balloon, balloons, gift bag, gift wrap, flower bouquet, flowers, roses, plant 4-inch, 4-inch, 6-inch plant, orchid, poinsettia, tulips, firelog, christmas ornament, ornament]
+  not: [jelly bean, jelly, tea, sub, pizza, tortilla, tortillas, cake, pie, flour, coffee]

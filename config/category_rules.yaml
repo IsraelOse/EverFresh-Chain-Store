@@ -1,0 +1,240 @@
+# Keyword rules that place a product in one of the 50 EverFresh subcategories.
+# Rules are tried from top to bottom and the first match wins, so order matters.
+# "any" holds whole words or phrases (a plural s/es is allowed automatically).
+# "not" blocks the rule when one of its words is present.
+# Subcategory names must match Data/seeds/everfresh_category_schema.csv exactly.
+
+# ---- Overrides: phrases where a flavour or brand word would mislead a later rule ----
+- subcategory: Alcohol (Select/Regulated Stores)
+  any: [id required]
+- subcategory: Spices, Baking & Mixes
+  any: [chili powder, curry powder, panko, bread crumbs, besan, gram flour, pie crust chocolate, chocolate pie crust, sugar free syrup, chocolate syrup, chicken concentrate, recipe mix, masala powder, cumin, fenugreek, turmeric, cardamom, carom, peppercorns, cocoa]
+  not: [chips, ice cream, noodle, noodles, tea, truffles, cereal, cheese, gouda, butter, pork, chocolate bar, dark chocolate]
+- subcategory: Candy & Chocolate
+  any: [fruit snack, fruit snacks, fruit to go, gushers, fruit roll-ups, sour blue raspberry, sour patch, freeze pops, truffles]
+  not: [cookies, oil]
+- subcategory: Crackers & Nuts
+  any: [roasted chickpeas, roasted almonds, roasted california almonds, california almonds, roasted cashews, roasted peanuts, fava beans roasted, roasted fava]
+  not: [butter, cereal, bar, bars]
+- subcategory: Packaged & In-Store Bread
+  any: [sliced loaf, sandwich buns, cinnamon raisin bread, brioche, brioches, bread]
+  not: [crumb, crumbs, mix, sticks, pudding, breaded, cheese bread, flour, spread, chips, crackers, shortbread, sweetbread]
+- subcategory: Pastries, Cakes & Treats
+  any: [cinnamon bun, cinnamon buns, cinnamon roll, stollen]
+- subcategory: Juices & Plant Beverages
+  any: [pistachio beverage, orange beverage, apple beverage, 100% carrot]
+- subcategory: Butter & Spreads
+  any: [hummus, tzatziki, guacamole, plant-based spread, plant butter]
+  not: [chips, crackers, pretzel]
+- subcategory: Coffee & Tea
+  any: [camomile, chamomile]
+  not: [wash, soap, shampoo, lotion, conditioner]
+- subcategory: Canned & Jarred Goods
+  any: [preserve, preserves, heavy syrup, light syrup]
+  not: [cookie, cookies]
+- subcategory: Frozen Meals & Entrées
+  any: [lumpia, potato cigars, biryani kit, paneer poppers, latkes]
+- subcategory: Vegetables
+  any: [spring mix, rhubarb]
+- subcategory: Personal Care & Bath
+  any: [deo, deodorant]
+- subcategory: Laundry & Dish Care
+  any: [rinse agent]
+- subcategory: Canned & Jarred Goods
+  any: [soup, broth, bouillon, consomme, stock pot, pasta sauce, baked beans, beans with pork, corned beef, beef stew, chunk light tuna, light tuna, tomato paste]
+  not: [soup bone, chicken backs, for soup, instant noodle, noodle bowl, ramen, seasoning, cracker]
+- subcategory: Yogurt & Cultured
+  any: [yogurt, yoghurt, yogourt, kefir]
+  not: [frozen yogurt, covered, coated, raisin, pretzel, bar, dressing, cereal, flavour dip]
+- subcategory: Spices, Baking & Mixes
+  any: [cake mix, mug cake, muffin mix, pancake mix, waffle mix, brownie mix, cookie mix, pancake & waffle, waffle & pancake, baking chip, sprinkles, food colour, food coloring, almond extract, potato starch, tapioca starch, cornmeal, coating mix, coating, matzo meal, pudding & pie, pudding mix, jelly powder, bouillon powder, pectin, molasses, marzipan, gelatin, semi sweet chocolate chip, semi-sweet chocolate chip, milk chocolate chip, real chocolate chip, pure chocolate chip, white chocolate chip, milk powder]
+  not: [cookies, granola, bars, chewy, muffins, ice cream]
+- subcategory: Pastries, Cakes & Treats
+  any: [sponge cake, cheesecake, fruitcake, panettone, butter tart, pecan tart, cupcake, coffee cake, birthday cake, swiss roll, brownies, madeleine, baklava, macaroon, macaron, loaf cake, cannoli, profiterole, crepe]
+  not: [ice cream, bar, popcorn, oreo, cookies, flavour, candle, mix, frosting]
+- subcategory: Savoury Snacks
+  any: [potato chip, tortilla chip, corn chip, potato crisp, potato stix, potato rings, veggie straws, popcorn, cheese puffs, bissli, crispers, snack mix, bhujia, sev, namkeen]
+  not: [popcorn chicken, popcorn shrimp]
+- subcategory: Breakfast & Cereal
+  any: [granola bar, granolabar, cereal, granola, oatmeal, protein bar, energy bar, snack bar, fruit bar, nut bar, granola bites, rice krispies, pop tarts, poptarts, cream of wheat]
+  not: [frozen, ice cream, cookie, cookies, muffin]
+- subcategory: Cookies & Biscuits
+  any: [cookies, tim tam, arrowroot, pizzelle, milk bikis, ladyfinger, graham wafer, biscotti, gingerbread, oat snaps]
+  not: [ice cream, frozen dessert, cookie dough, flavour, cookies & cream, cookies n creme]
+- subcategory: Candy & Chocolate
+  any: [truffle chocolate, chocolate hollow, hollow chocolate, hollow, chocolate pillows, chocolatey candy, chocolate egg, mini eggs, bunny, kitten paws, hershey's kisses, kisses milk chocolate, kitkat, turkish delight, halva, bonbon, praline, chocolate truffles, lindor, chocolate covered, chocolate coated, fudge, sour candy, candy cane, gum, freeze dried candy]
+  not: [biscuit, wafer, ice cream, frozen dessert, cake, brownie, cookies, baking, gummy vitamin, yogurt, sundae, bar soap, almond butter, syrup, icing, guar gum, mix]
+- subcategory: Poultry
+  any: [butter ball, butterball, butter-infused, frozen turkey, fresh turkey, whole turkey, stuffed turkey, young turkey, chicken breast, chicken thigh, chicken drumstick]
+  not: [slices, sliced, deli, jerky, dog, smoked, burger, strips, nuggets, breaded, flavour]
+- subcategory: Seafood
+  any: [shrimp, crab, lobster, scallop, mussel, calamari, surimi, anchovies, anchovy, mackerel, herring, caviar, haddock, cod, tilapia, basa]
+  not: [chips, cracker, paste, sauce, seasoning, flavour, soup, dumpling, noodle, crab apple, spring roll, ramen]
+- subcategory: Oils, Vinegars & Condiments
+  any: [mustard oil, cooking spray, horseradish, chutney, vinaigrette, mayo style dip, coconut aminos, pesto, cooking oil, grapeseed oil, peanut oil, walnut oil, chimichurri, aioli, ginger paste, garlic paste]
+  not: [chips, pizza, crackers, pasta]
+- subcategory: Juices & Plant Beverages
+  any: [juice, juices, nectar, fruit punch, drink mix, iced lemonade, mango lassi, lassi, plant-based beverage, cashew beverage, almond beverage, oat beverage, soy beverage, non-dairy beverage, fortified beverage, fruit beverage, aloe vera drink, drink crystals]
+  not: [in juice, popsicle, gummies, gummy, candy, candies, tomatoes, pineapple tidbits, electrolyte, energy drink, beer, juice bars, lemon juice, lime juice, tea]
+- subcategory: Oils, Vinegars & Condiments
+  any: [lemon juice, lime juice]
+- subcategory: Water & Functional Drinks
+  any: [sparkling water, sparkling beverage, water enhancer, beverage enhancer, energy drink, sports drink, electrolyte, mineral water, spring water, kombucha, protein shake, protein powder, vegan protein, whey protein, flavoured water]
+- subcategory: Carbonated Soft Drinks
+  any: [soft drink, soda, sodas, zero sugar cola, carbonated]
+  not: [baking soda, soda bread, soda cracker, soda crackers, sodas crackers, italian ice, club soda crackers]
+- subcategory: Coffee & Tea
+  any: [herbal tea, green tea, black tea, tea bags, k-cup, coffee pods, ground coffee, instant coffee, whole bean coffee, chai, matcha, english breakfast, earl grey, orange pekoe, rooibos]
+  not: [ice cream, mochi, cookie, kit kat, kitkat, cake, chocolate, granola, body wash]
+- subcategory: Alcohol (Select/Regulated Stores)
+  any: [alcohol-free beer, alcohol free beer, non-alcoholic beer, alcohol-free, non alcoholic, non-alcoholic]
+  not: [toner, mouthwash, witch hazel, cocktail, hand]
+- subcategory: Cheese
+  any: [paneer, halloumi, haloumi, halloom, asiago, parmigiano, pecorino, provolone, friulano, edam, emmental, gruyere, romano, mascarpone, blue cheese, cheese slices, manchego, burrata, goat cheese, grana padano]
+  not: [chips, crackers, pasta, pizza, ravioli, tortellini, sauce, dressing, curry, butter paneer, palak]
+- subcategory: Pasta, Rice & Grains
+  any: [ravioli, tortellini, gnocchi, tagliatelle, shells, farfalle, cannelloni, rigatoni, bucatini, vermicelli, farro, millet, buckwheat, couscous, fried rice, sidekicks, risotto, farfel, lo mein, dal, dhal, split pea, split peas]
+  not: [taco shells, tart shells, pie shells, soup, ramen, rice cake, patty shells, frozen pea]
+- subcategory: Crackers & Nuts
+  any: [matzo, matzos, matzah, graham cracker, graham crackers, dried fruit, raisins, prunes, dried mango, dried mangoes, dried apricot, dried cranberries, dates, medjool, dried figs, sesame snack, chestnut, chesnut, macadamia, pine nut, chia seed, chia seeds, hemp hearts, hemp seeds, flax seed, flax]
+  not: [bread, cereal, bar, bars, bran, cinnamon raisin, bagel, cookies, soup, syrup, oatmeal, candy]
+
+- subcategory: Pet Food
+  any: [dog food, cat food, puppy food, puppy chow, kitten food, kitten chow, kibble, dog treat, cat treat, dog biscuit, pet food, pedigree, purina, friskies, whiskas, fancy feast, temptations, iams, greenies, milk-bone, cesar, sheba, bird seed]
+- subcategory: Pet Care
+  any: [cat litter, litter, dog toy, cat toy, pet toy, poop bag, flea]
+
+- subcategory: Diapering & Care
+  any: [diaper, baby wipe, training pant, huggies, pampers, pull-up, baby shampoo, baby wash, baby lotion, baby powder]
+- subcategory: Feeding
+  any: [infant formula, baby formula, baby food, baby cereal, infant cereal, toddler, gerber, similac, enfamil, heinz baby, baby bottle, love child]
+
+- subcategory: Feminine & Incontinence Care
+  any: [tampon, maxi pad, panty liner, pantiliner, sanitary pad, menstrual, incontinence, tampax, kotex, poise, depend, tena]
+- subcategory: Over-the-Counter & Vitamins
+  any: [vitamins, multivitamin, acetaminophen, ibuprofen, tylenol, advil, antacid, tums, allergy relief, cough, cold and flu, nasal spray, bandage, band-aid, probiotic capsule, melatonin, supplement, laxative, antihistamine, reactine, claritin, first aid]
+  not: [vitamin water, vitaminwater, tea, water, beverage]
+- subcategory: Skin Care & Cosmetics
+  any: [moisturizer, moisturizing cream, face cream, face wash, facial, sunscreen, lip balm, lotion, mascara, lipstick, nail polish, makeup, cleanser towelette, serum, foundation]
+  not: [facial tissue]
+- subcategory: Personal Care & Bath
+  any: [shampoo, conditioner, body wash, toothpaste, toothbrush, mouthwash, dental floss, floss, deodorant, antiperspirant, razor, shave gel, shaving cream, hand soap, bar soap, beauty bar, hair colour, hair color, hairspray, hair gel, cotton swab, hand sanitizer, bath]
+  not: [bath tissue, bathroom tissue, bathroom cleaner, bath towel]
+
+- subcategory: Paper Products
+  any: [paper towel, toilet paper, bathroom tissue, bath tissue, facial tissue, tissue, napkin, serviette]
+- subcategory: Laundry & Dish Care
+  any: [laundry, detergent, fabric softener, dryer sheet, dish soap, dishwasher, dishwashing, dish liquid, stain remover, bleach]
+- subcategory: Surface & Air Care
+  any: [cleaner, disinfectant, disinfecting, air freshener, febreze, glade, lysol, windex, swiffer, scrub sponge, scrubber, mop, broom, cleaning, scouring]
+- subcategory: Food Storage & Utilities
+  any: [garbage bag, kitchen bag, compost bag, sandwich bag, freezer bag, storage bag, ziploc, aluminum foil, foil wrap, plastic wrap, cling wrap, parchment, wax paper, food container, light bulb, battery, batteries, trash bag, recycling bag, baking cup, slider bag]
+
+- subcategory: Apparel & Footwear (Select)
+  any: [t-shirt, sock, legging, pyjama, hoodie, underwear, slipper, sandal, mitten, toque]
+- subcategory: Seasonal & Party
+  any: [balloon, gift wrap, gift bag, birthday candle, candle, party supplies, christmas light, ornament, greeting card, charcoal, firelog, potting soil, bouquet, flower, rose bunch, poinsettia, tulip]
+  not: [flour, cauliflower, party mix, sunflower, oil, orange blossom]
+- subcategory: Kitchen & Homeware
+  any: [frying pan, saucepan, cookware, travel mug, dinner plate, paper plate, cutlery, utensil, spatula, baking sheet, bakeware, tea towel, dish towel, knife, can opener, tumbler, water bottle, paper cup, plastic cup]
+
+- subcategory: Ice Cream & Desserts
+  any: [ice cream, gelato, sorbet, sherbet, frozen dessert, frozen yogurt, popsicle, ice pop, freezie, ice cream sandwich, drumstick cone, fudge bar, frozen cake, frozen pie, frozen novelties]
+- subcategory: Frozen Fruits & Vegetables
+  any: [frozen fruit, frozen vegetable, frozen blueberries, frozen strawberries, frozen mango, frozen mangoes, frozen raspberries, frozen berries, frozen corn, frozen pea, frozen peas, frozen broccoli, frozen spinach, frozen mixed vegetable, frozen edamame, edamame, fruit pulp, french fries, fries, hash brown, tater, onion ring, steamfresh]
+- subcategory: Frozen Proteins
+  any: [chicken nugget, chicken strip, chicken finger, fish stick, breaded chicken, breaded fish, beef burger, chicken burger, frozen chicken, frozen shrimp, frozen fish, popcorn chicken, chicken wing, battered, veggie burger, plant-based burger, popcorn shrimp, corn dog, corn dogs, meatball, meatballs, burger, burgers]
+  not: [bun, buns, seasoning, sauce, cheese, slices, chips, pickle, pickles]
+- subcategory: Frozen Meals & Entrées
+  any: [frozen meal, frozen dinner, frozen entree, frozen pizza, pizza, lasagna, pizza pops, pizza pocket, pogo, perogy, perogies, pierogi, burrito, frozen waffle, waffle, waffles, pancakes, meat pie, chicken pie, beef patties, hot pockets, panzerotti, pinsa, calzone, cabbage rolls, spanakopita, pot pie, lean cuisine, stouffer's, delissio, dumpling, gyoza, samosa, spring roll]
+  not: [pizza sauce, pizza kit, pizza mozzarella, pizza crust, pizza dough, lasagna noodle, oven ready lasagna, pizza seasoning, burrito seasoning, chips, waffle fries, cone, cones, chutney]
+
+- subcategory: Oils, Vinegars & Condiments
+  any: [olive oil, canola oil, vegetable oil, sunflower oil, avocado oil, sesame oil, coconut oil, vinegar, ketchup, mustard, mayonnaise, mayo, relish, salad dressing, dressing, bbq sauce, barbecue sauce, hot sauce, steak sauce, worcestershire, miracle whip, sriracha, ranch sauce, gravy, marinade]
+  not: [chips, cookies, salad kit, salt & vinegar, salt and vinegar, in olive oil, in vegetable oil, mustard greens]
+- subcategory: Savoury Snacks
+  any: [potato chip, tortilla chip, corn chip, chips, popcorn, pretzel, cheezies, cheetos, doritos, ruffles, lay's, pringles, tostitos, nacho, party mix, snack mix, rice cake, pork rind, beef jerky, jerky, puffs]
+  not: [chocolate chip, chocolate chips, cereal, butterscotch chips]
+- subcategory: Cookies & Biscuits
+  any: [cookie, biscuit, oreo, wafer, shortbread, digestive, social tea]
+  not: [ice cream, cookie dough, biscuit mix, cookie mix, cereal]
+- subcategory: Spices, Baking & Mixes
+  any: [flour, sugar, baking powder, baking soda, yeast, vanilla extract, cake mix, brownie mix, cookie mix, pancake mix, muffin mix, biscuit mix, icing, frosting, chocolate chip, chipits, cocoa powder, seasoning, spice, cinnamon, paprika, oregano, basil leaves, garlic powder, onion powder, black pepper, ground pepper, table salt, sea salt, iodized salt, bread crumb, shortening, cornstarch, corn starch, condensed milk, pie filling, jell-o, pudding mix, sweetener, evaporated milk]
+  not: [no sugar added, sugar free, zero sugar, reduced sugar, less sugar, low sugar, muffin, tortilla, cookie, granola bar, crackers, brown sugar ham, sugar snap, potato, seasoned, cereal, sausage, bread, cinnamon raisin, chewy]
+- subcategory: Breakfast & Cereal
+  any: [cereal, oatmeal, oats, granola, muesli, cheerios, corn flakes, frosted flakes, froot loops, shreddies, maple syrup, pancake syrup, table syrup, granola bar, cereal bar, breakfast bar, pop-tarts, toaster pastries, chewy bar, cream of wheat, rice krispies]
+  not: [oat beverage]
+- subcategory: Candy & Chocolate
+  any: [chocolate bar, chocolate, candy, candies, gummies, gummy, gum, licorice, jelly bean, caramel, kit kat, reese's, m&m's, skittles, mint, lollipop, marshmallow, toffee]
+  not: [chocolate milk, hot chocolate, cake, muffin, croissant, pudding, fresh mint, mint leaves, chocolate beverage, donut, spread, yogurt, herbal, tea, sauce]
+- subcategory: Crackers & Nuts
+  any: [cracker, almond, cashew, peanut, pistachio, walnut, pecan, mixed nuts, trail mix, ritz, triscuit, crispbread, melba, sunflower seed, pumpkin seed, hazelnut, nuts]
+  not: [peanut butter, almond butter, almond beverage, almond milk, cashew beverage, donut, coffee, chocolate hazelnut, hazelnut spread]
+
+- subcategory: Carbonated Soft Drinks
+  any: [coca-cola, coke, pepsi, sprite, 7up, 7-up, ginger ale, root beer, cream soda, cola, soft drink, dr pepper, dr. pepper, crush orange, orange crush, fanta, mountain dew, club soda, tonic water, soda pop, ginger beer]
+- subcategory: Alcohol (Select/Regulated Stores)
+  any: [beer, lager, ipa, pale ale, wine, hard seltzer, hard cider, vodka cooler, pilsner, prosecco]
+  not: [wine vinegar, beer batter, cooking wine, wine gums, sausage, mustard]
+- subcategory: Water & Functional Drinks
+  any: [spring water, sparkling water, water, gatorade, powerade, energy drink, red bull, monster energy, coconut water, vitaminwater, electrolyte, sports drink, bubly, perrier, san pellegrino, kombucha, protein shake]
+  not: [watermelon, in water, water chestnut, water crackers]
+- subcategory: Coffee & Tea
+  any: [coffee, espresso, k-cup, nescafe, tea, tea bag, green tea, iced tea, hot chocolate, cappuccino, latte, tassimo, coffee whitener]
+  not: [cake, creamer, ice cream]
+- subcategory: Juices & Plant Beverages
+  any: [juice, juices, nectar, lemonade, fruit punch, almond beverage, almond milk, oat beverage, oat milk, soy beverage, soy milk, cashew beverage, coconut beverage, rice beverage, fruit drink, smoothie, clamato, drink crystals, juice box, cocktail]
+  not: [in juice, shrimp cocktail, fruit cocktail, tomatoes]
+
+- subcategory: International & Specialty
+  any: [salsa, taco, tortilla, soy sauce, curry, masala, coconut milk, kimchi, miso, hoisin, teriyaki, fish sauce, oyster sauce, noodle bowl, instant noodle, ramen, tahini, nori, seaweed, falafel, couscous, naan, pita, roti, rice paper, ghee, plantain chip, udon, vermicelli]
+- subcategory: Canned & Jarred Goods
+  any: [canned, soup, broth, stock, tomato paste, tomato sauce, pasta sauce, pizza sauce, diced tomatoes, crushed tomatoes, whole tomatoes, chickpea, kidney beans, black beans, baked beans, lentil, chunk light tuna, flaked light tuna, light tuna, tuna in, canned salmon, sockeye salmon in, pickle, olives, jam, pickled, bruschetta, antipasto, sauerkraut, hearts of palm, palm hearts, in syrup, in water, in light syrup, sundried tomatoes, tomatoes canned, peanut butter, hazelnut spread, chocolate hazelnut, nutella, honey, fruit cocktail, spam, luncheon meat, corn kernels, cream style corn, fruit cup, applesauce, apple sauce, marmalade, fruit spread, almond butter, pudding, chili, water chestnut, artichoke hearts, sauce, beans]
+  not: [green bean, honey ham, honey garlic, honeycrisp, honeydew, honey nut, chili pepper, chili powder, chicken breast, ribs, yogurt, bread, sausage, pork]
+- subcategory: Pasta, Rice & Grains
+  any: [pasta, spaghetti, macaroni, penne, fusilli, rotini, linguine, fettuccine, lasagna noodle, lasagna, egg noodle, noodle, rice, quinoa, barley, kraft dinner, mac & cheese, mac and cheese, stuffing, bulgur, orzo]
+  not: [pasta salad, rice pudding]
+
+- subcategory: Yogurt & Cultured
+  any: [yogurt, yoghurt, yogourt, kefir, sour cream, skyr, activia, oikos]
+- subcategory: Cheese
+  any: [cheese, cheddar, mozzarella, parmesan, feta, brie, gouda, havarti, swiss slices, marble, cheestrings, ricotta, bocconcini, cottage cheese, cream cheese, monterey jack, camembert]
+  not: [cheesecake, bread, bun, bagel]
+- subcategory: Butter & Spreads
+  any: [butter, margarine, becel, hummus, tzatziki, dip, guacamole]
+  not: [butter chicken, butternut, butter lettuce, butter tart, croissant]
+- subcategory: Eggs & Refrigerated Dough
+  any: [large eggs, eggs, egg, egg whites, cookie dough, crescent roll, pizza dough, pie crust, pillsbury, refrigerated dough, puff pastry]
+  not: [eggplant, chocolate egg, egg roll, egg bread]
+- subcategory: Milk & Cream
+  any: [milk, whipping cream, half and half, half & half, coffee cream, table cream, creamer, buttermilk, whipped cream, whipped topping, eggnog]
+  not: [bread, chocolate bar]
+
+- subcategory: Pastries, Cakes & Treats
+  any: [cake, muffin, croissant, donut, doughnut, danish, pie, tart, brownie, cinnamon roll, cupcake, scone, pastry, pastries, strudel, eclair, turnover]
+  not: [english muffin, crab cake, fish cake, tart cherries]
+- subcategory: Packaged & In-Store Bread
+  any: [bread, bun, bagel, baguette, english muffin, hamburger bun, hot dog bun, dinner roll, kaiser, loaf, ciabatta, sourdough, rolls, flatbread, crouton]
+  not: [meatloaf, meat loaf]
+- subcategory: Deli Meats & Prepared
+  any: [deli, sliced turkey, sliced ham, black forest ham, salami, prosciutto, pepperoni, bologna, mortadella, pastrami, roast beef sliced, sandwich, rotisserie, sushi, prepared meal, potato salad, pasta salad, coleslaw, wiener, hot dog, frankfurter, kolbassa, kielbasa, oven roasted turkey, smoked turkey, lunchables, smoked meat]
+
+- subcategory: Seafood
+  any: [salmon, shrimp, tilapia, cod, haddock, tuna, trout, mussel, crab, lobster, scallop, sole, basa, fish fillet, fish, pollock, squid, calamari, oyster, clam, sardine, seafood]
+- subcategory: Poultry
+  any: [chicken, turkey, duck, cornish hen, poultry]
+- subcategory: Lamb & Specialty
+  any: [lamb, goat, bison, rabbit, venison, halal veal]
+- subcategory: Pork
+  any: [pork, bacon, ham, sausage, back ribs, side ribs, bratwurst]
+- subcategory: Beef & Veal
+  any: [beef, steak, veal, striploin, sirloin, brisket, ground chuck, stewing, rib eye, t-bone, oxtail]
+
+- subcategory: Organic & Specialty
+  any: [organic, organics, tofu, salad kit, fresh herb, microgreens, alfalfa sprouts, dragon fruit, bean sprouts, fresh mint, fresh basil, cilantro, parsley, dill, thyme, rosemary]
+- subcategory: Fruits
+  any: [apple, banana, orange, mandarin, clementine, lemon, lime, grape, grapefruit, strawberry, strawberries, blueberry, blueberries, raspberry, raspberries, blackberry, blackberries, pear, peach, plum, nectarine, mango, mangoes, pineapple, kiwi, watermelon, cantaloupe, honeydew, melon, cherry, cherries, pomegranate, papaya, avocado, coconut, fig, apricot, plantain, cranberry, cranberries, lychee, longan, jackfruit, guava, persimmon, starfruit, rambutan, tangerine, tangelo, mixed fruit, fruit tray, fruit salad, passion fruit, quince, soursop]
+  not: [beverage, drink, bar, bars, bites, snack, snacks, flavour, flavoured, flavored, ices, parfait, popsicle, pops, syrup, gel, gels, powder, dried, freeze, sauce, pulp, soda, strips, pouch, paste, can, jelly]
+- subcategory: Vegetables
+  any: [potato, potatoes, tomato, tomatoes, onion, carrot, celery, broccoli, cauliflower, lettuce, spinach, kale, cabbage, cucumber, pepper, zucchini, squash, mushroom, garlic, ginger, corn, green beans, asparagus, eggplant, beet, radish, turnip, rutabaga, leek, brussels sprout, sweet potato, yam, salad, bok choy, parsnip, okra, pea, snap peas, cassava, romaine, arugula, napa, collard, rapini, endive, radicchio, fennel, chayote, taro, daikon, jicama, karela, methi leaves, bitter melon, mixed greens, spring mix, veggie tray, vegetable tray, vegetable medley, stir fry vegetables, shallot, scallion, swiss chard, kohlrabi, artichoke]
+  not: [crisps, paste, powder, spread, flavour, flavoured, mix, dried, beverage, pancake, pancakes, patties, perogies, salted, starch, latkes, chips, snack]
